@@ -10,6 +10,7 @@
 #include <limits>
 #include <map>
 #include <memory>
+#include <set>
 #include <stdexcept>
 #include <string_view>
 #include <utility>
@@ -301,6 +302,42 @@ Text statusText(Brief state) {
     throw std::runtime_error("선택한 상태가 유효하지 않습니다.");
 }
 
+void requireDialogCode(View code) {
+    if (code.size() != 8 || code.find_first_not_of(L"0123456789ABCDEF") != View::npos)
+        throw std::runtime_error("메일 대화 번호가 유효하지 않습니다.");
+}
+
+long long unixMillis(FILETIME time) {
+    ULARGE_INTEGER ticks{};
+    ticks.HighPart = time.dwHighDateTime;
+    ticks.LowPart = time.dwLowDateTime;
+    return static_cast<long long>(ticks.QuadPart / 10000ULL) - 11644473600000LL;
+}
+
+// MailItem.SentOn is a local OLE DATE. Reject unconvertible timestamps.
+long long sentMillis(const Object& item) {
+    auto date = get(item, L"SentOn");
+    SYSTEMTIME local{}, utc{};
+    FILETIME result{};
+    if (date.v.vt != VT_DATE || !VariantTimeToSystemTime(date.v.date, &local)
+        || !TzSpecificLocalTimeToSystemTime(nullptr, &local, &utc)
+        || !SystemTimeToFileTime(&utc, &result))
+        return -1;
+    return unixMillis(result);
+}
+
+Text mailLines(View s) {
+    Text result;
+    result.reserve(s.size());
+    for (size_t i = 0; i < s.size(); ++i) {
+        if (s[i] == L'\r' || s[i] == L'\n') {
+            result += L"\r\n";
+            if (s[i] == L'\r' && i + 1 < s.size() && s[i+1] == L'\n') ++i;
+        } else result += s[i];
+    }
+    return result;
+}
+
 } // namespace
 
 Account probeOutlook() {
@@ -383,6 +420,76 @@ void sendSelfStatus(const std::wstring& expectedSmtp, Brief state) {
         invoke(draft, L"Send", DISPATCH_METHOD);
     } catch (const ComError& e) {
         throw std::runtime_error(std::string("상태 알림의 발송 여부를 확인하지 못했습니다. Outlook을 확인해 주세요. ") + e.what());
+    }
+}
+
+std::vector<DialogMail> dialogMail(const std::wstring& expectedSmtp, const std::wstring& code,
+                                   long long sinceMs) {
+    requireDialogCode(code);
+    if (sinceMs <= 0) throw std::runtime_error("대화 시작 시각이 유효하지 않습니다.");
+    // Outlook timestamps may be rounded to whole seconds.
+    const long long earliest = sinceMs - sinceMs % 1000;
+    FILETIME now{};
+    GetSystemTimeAsFileTime(&now);
+    const long long latest = unixMillis(now) + 1000;
+    const Text request = L"[DeskLink 대화] " + code;
+    auto p = connect(&expectedSmtp);
+    std::set<Text> pending;
+    scan(p.inbox, L"[ReceivedTime]", inboxLimit,
+         [&](const Object& item, const Object& props, const Text& id, const Text&) {
+             if (eligible(item, props, p.email, true)) pending.insert(id);
+         }, request);
+    if (pending.empty()) return {};
+    auto sent = call(p.session, L"GetDefaultFolder", Value(sentFolder)).object();
+    if (!sent || get(sent, L"StoreID").text() != p.storeId)
+        throw std::runtime_error("같은 계정의 보낸 편지함을 확인할 수 없습니다.");
+    std::vector<DialogMail> messages;
+    scan(sent, L"[SentOn]", sentLimit,
+         [&](const Object& item, const Object& props, const Text& id, const Text&) {
+             if (!pending.count(id) || !eligible(item, props, p.email, false)) return;
+             const auto when = sentMillis(item);
+             if (when < earliest || when > latest) return;
+             // Body is Outlook's plain-text representation, including for mobile HTML mail.
+             // Neither HTMLBody nor any body from the inbox is ever read here.
+             auto body = get(item, L"Body").text();
+             if (body.size() > 4000 || !validText(body, true)
+                 || body.find_first_not_of(L" \t\r\n") == Text::npos) return;
+             messages.push_back({id, std::move(body), when});
+             pending.erase(id);
+         }, request);
+    std::sort(messages.begin(), messages.end(), [](const DialogMail& a, const DialogMail& b) {
+        return a.sentAt == b.sentAt ? a.id < b.id : a.sentAt < b.sentAt;
+    });
+    return messages;
+}
+
+void sendDialogReply(const std::wstring& expectedSmtp, const std::wstring& code,
+                     const std::wstring& reply) {
+    requireDialogCode(code);
+    if (reply.size() > bodyLimit || !validText(reply, true)
+        || reply.find_first_not_of(L" \t\r\n") == Text::npos)
+        throw std::runtime_error("메일 답변이 비었거나 허용 길이 또는 문자 범위를 벗어났습니다.");
+    const Text subject = L"[DeskLink 답변] " + code;
+    const Text body = mailLines(reply);
+    auto p = connect(&expectedSmtp);
+    // Start a fresh plain-text message. No address or routing information is copied
+    // from a request, its Reply-To header, or the generated text.
+    auto draft = newSelfMail(p, subject, body);
+    const auto actual = mailLines(get(draft, L"Body").text());
+    auto sender = get(draft, L"SendUsingAccount").object();
+    if ((actual != body && actual != body + L"\r\n")
+        || get(draft, L"Subject").text() != subject
+        || get(draft, L"BodyFormat").number() != textFormat
+        || get(draft, L"MessageClass").text() != L"IPM.Note"
+        || get(get(draft, L"Attachments").object(), L"Count").number() != 0
+        || !sender || smtp(get(sender, L"SmtpAddress").text()) != p.email
+        || get(get(sender, L"DeliveryStore").object(), L"StoreID").text() != p.storeId
+        || !onlyToSelf(draft, p.email))
+        throw std::runtime_error("메일 답변의 발신 계정, 수신자 또는 본문 검증에 실패했습니다.");
+    try {
+        invoke(draft, L"Send", DISPATCH_METHOD);
+    } catch (const ComError& e) {
+        throw std::runtime_error(std::string("답변 발송 여부를 확인하지 못했습니다. 자동 재시도하지 마세요. ") + e.what());
     }
 }
 

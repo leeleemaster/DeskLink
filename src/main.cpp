@@ -458,7 +458,7 @@ int WINAPI wWinMain(HINSTANCE instance,HINSTANCE,LPWSTR,int show) {
     DWORD style=WS_OVERLAPPED|WS_CAPTION|WS_SYSMENU|WS_MINIMIZEBOX|WS_CLIPCHILDREN;
     RECT r{0,0,px(820),px(636)};AdjustWindowRect(&r,style,FALSE);
     int w=r.right-r.left,ht=r.bottom-r.top;
-    HWND h=CreateWindowW(wc.lpszClassName,L"DeskLink    |    Outlook + VS Code    ·    0.1",style,
+    HWND h=CreateWindowW(wc.lpszClassName,L"DeskLink    |    Outlook + VS Code    ·    0.2",style,
         (desk.left+desk.right-w)/2,(desk.top+desk.bottom-ht)/2,w,ht,nullptr,nullptr,instance,nullptr);
     if(!h)return 2;
     ShowWindow(h,show);UpdateWindow(h);
