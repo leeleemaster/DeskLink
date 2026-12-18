@@ -1,0 +1,21 @@
+# Local builds and IDE settings
+/build*/
+/out/
+/cmake-build-*/
+/.vs/
+/.vscode/
+/CMakeUserPresets.json
+*.user
+*.suo
+*.exe
+*.obj
+*.o
+*.pdb
+*.ilk
+*.res
+*.zip
+*.log
+.env
+.env.*
+Thumbs.db
+.DS_Store

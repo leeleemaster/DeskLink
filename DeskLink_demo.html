@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f1f5f9">
+<title>DeskLink · 모의 체험</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:light;--ink:#12263d;--muted:#51657b;--line:#d7e1eb;--blue:#1458bb;--bluebg:#edf5ff;--teal:#007569;--tealbg:#e7f7f3}
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f9;color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.018em;-webkit-text-size-adjust:100%}
+[hidden],.symbols{display:none!important}
+h1,h2,p,ol,li,fieldset,legend,dl,dt,dd{margin:0;padding:0}
+button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+button,label:has(input){cursor:pointer;-webkit-tap-highlight-color:transparent}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:0;border:0;background:transparent;font-weight:650;touch-action:manipulation}
+button:focus-visible,input:focus-visible,textarea:focus-visible,.tiles input:focus-visible+span{outline:3px solid #75b5ff;outline-offset:2px}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{cursor:default}
+svg{flex:none;display:block;width:19px;height:19px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8}
+.wrap{width:calc(100% - 32px);max-width:578px;margin:0 auto}
+header{background:#fff;border-bottom:1px solid #dee6ee}
+.top,.brand,.row,.account,.helper,.privacy,.badge,.progress,.choice,.pair,.hint,.notice,.icon,.mail dt,.station{display:flex;align-items:center}
+.top,.row,.pair{justify-content:space-between;gap:10px}
+.top{min-height:66px;padding-top:env(safe-area-inset-top,0px)}
+.brand{gap:9px;letter-spacing:-.045em;font-size:22px;font-weight:800}
+.logo{height:32px;width:32px}
+.badge{width:max-content;gap:5px;border-radius:7px;padding:4px 8px;font-size:12px;font-weight:750;letter-spacing:-.015em;color:var(--blue);background:var(--bluebg)}
+.brand .badge,.ok{color:var(--teal);background:var(--tealbg)}
+.textbutton{color:var(--blue);font-size:13px;gap:4px}
+.textbutton svg{width:16px;height:16px}
+.reset{color:var(--muted)}
+.privacy{justify-content:center;gap:7px;color:var(--muted);font-size:13px;margin:18px 0}
+.privacy svg{width:16px;height:16px}
+.progress{list-style:none;margin:0 8px 20px;align-items:flex-start}
+.progress li{position:relative;flex:1;text-align:center;color:#5e7083;font-size:13px;font-weight:600}
+.progress li+li:before{content:"";position:absolute;height:2px;width:calc(100% - 32px);top:14px;right:calc(50% + 16px);background:#d2deea}
+.progress li.past+li:before{background:#71bcb6}
+.dot{display:grid;place-items:center;margin:0 auto 5px;border-radius:50%;width:30px;height:30px;background:#e2eaf2;color:var(--muted);font:700 14px/1 system-ui}
+.dot svg,.past .dot b{display:none}
+.past .dot svg{display:block;width:17px;height:17px;stroke-width:2.4}
+.past .dot{color:white;background:var(--teal)}
+.progress .past{color:var(--teal)}
+.progress [aria-current]{color:var(--blue);font-weight:750}
+[aria-current] .dot{background:var(--blue);color:white;box-shadow:0 0 0 4px #dbe9fc}
+.panel{background:#fff;border:1px solid #dbe4ed;border-radius:20px;box-shadow:0 6px 20px #24456a08;padding:25px}
+.panel:focus{outline:none}
+h1{font-size:23px;line-height:1.35;letter-spacing:-.045em;font-weight:760}
+h2,legend,.label{display:block;font-size:14px;font-weight:700}
+.sub{margin-top:6px;color:var(--muted);font-size:14px}
+.account{gap:7px;font-size:14px;color:var(--muted);margin:10px 0 19px;padding:12px 14px;background:#f4f7fa;border-radius:10px}
+.account .who{color:var(--ink);font-weight:650}
+.account svg{height:17px;width:17px}
+.account .route{color:#71859a;width:22px;margin-inline:2px}
+.block{margin-top:18px}
+.input{appearance:none;display:block;width:100%;border:1px solid #c6d3e1;background:#fff;line-height:1.55;font-size:16px;margin-top:6px;padding:10px 12px;border-radius:10px}
+.input:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px #2676df1c}
+.input[aria-invalid=true]{border-color:#c54938}
+textarea.input{resize:vertical;min-height:85px;max-height:32vh}
+.helper{font-size:12px;color:#617287;justify-content:space-between;align-items:flex-start;gap:6px;margin-top:5px}
+.count{flex:none;font-variant-numeric:tabular-nums}
+fieldset{min-width:0;border:none}
+fieldset.block{margin-top:21px}
+legend{margin-bottom:8px}
+.tiles{display:flex;flex-wrap:wrap;gap:7px}
+.tiles label{position:relative;display:flex;flex:auto}
+.tiles input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.tiles span{display:flex;align-items:center;justify-content:center;gap:6px;flex:1;border-radius:9px;min-height:42px;padding:7px 11px;border:1px solid var(--line);color:#475d74;background:#fff;font-size:14px;font-weight:600}
+.tiles input:checked+span{background:var(--bluebg);border-color:#70a1e1;color:#0e509e;box-shadow:inset 0 0 0 .5px #70a1e1}
+#cases .tiles span{font-size:13px;padding-inline:8px}
+.even label{flex:1}
+.tiles span svg{width:18px;height:18px}
+.actions{display:flex;gap:10px;margin-top:23px}
+.actions button,.primary,.secondary{min-height:50px;border-radius:12px;width:100%;padding:10px 14px;font-size:16px;line-height:1.35}
+.primary{background:var(--blue);color:white}
+.primary:disabled{background:#e1e8ef;color:#54677d}
+.secondary{background:#fff;border:1px solid #bdcde0;color:var(--blue)}
+.actions .back{flex:0 0 26%;font-size:15px}
+.check{display:flex;align-items:flex-start;gap:9px;margin-top:19px;padding-block:4px;font-size:14px;font-weight:600}
+.check input{accent-color:var(--blue);width:20px;height:20px;margin:1px 0 0;flex:none}
+.notice,.hint{align-items:flex-start;gap:9px;color:#65420a;font-size:14px;background:#fff5df;padding:13px;border-radius:11px;margin-top:17px}
+.notice svg,.hint svg{margin-top:1px}
+.notice strong{display:block;margin-bottom:2px}
+.hint{color:var(--muted);background:#f2f6fb}
+.hint.ok{background:var(--tealbg);color:#006055}
+.mail{border:1px solid var(--line);border-radius:13px;margin-top:17px;overflow:hidden}
+.mail dl{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;row-gap:7px;background:#f6f8fb;padding:14px 16px;border-bottom:1px solid #e0e8ef;font-size:14px}
+.mail dt{color:var(--muted);align-items:flex-start}
+.mail dd{font-weight:650;overflow-wrap:anywhere;word-break:normal}
+.bodytext{line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;max-height:32vh;overflow:auto;padding:15px 16px}
+.station{gap:7px;font-size:14px;font-weight:700;color:#405972}
+.question{border-radius:13px 13px 3px 13px;padding:13px 16px;background:#eaf2fc;margin:10px 0 19px 20px;color:#183a65;max-height:21vh}
+.reply{background:#f5f8fb;border:1px solid #e1eaf2;border-radius:3px 13px 13px;margin:10px 0 10px 0;padding:16px;white-space:pre-wrap}
+#stateBadge[data-state=wait]{background:#fff1d9;color:#865300}
+#stateBadge[data-state=done]{background:var(--tealbg);color:var(--teal)}
+#finish{margin-top:17px}
+#draft .badge{flex:none}
+footer{font-size:12px;color:#647488;text-align:center;padding:19px 4px calc(24px + env(safe-area-inset-bottom,0px))}
+@media(min-width:620px){.top{min-height:72px}.privacy{margin:24px 0}.panel{padding:30px 32px}.progress{margin-bottom:25px}.progress li{font-size:14px}.input{padding-block:12px}h1{font-size:25px}}
+@media(max-width:520px){.wrap{width:calc(100% - 24px)}.top{padding-inline:5px;min-height:56px}.brand{font-size:20px;gap:7px}.logo{width:29px;height:29px}.privacy{font-size:12px;margin:14px 0}.progress{margin:0 0 14px}.panel{padding:16px;border-radius:16px}.account{margin:8px 0 14px;padding:10px 11px}h1{font-size:21px}.block{margin-top:14px}fieldset.block{margin-top:16px}.tiles{gap:6px}.tiles span{padding-inline:6px}.actions{margin-top:18px;gap:8px}.actions button{padding-inline:8px}.actions .back{flex:0 0 25%}.mail dl,.bodytext{padding:12px 13px}#cases .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}#cases .tiles span{padding:7px 1px;font-size:13px;text-align:center}.even span{font-size:14px}.actions button{font-size:15px}.helper{font-size:11.5px}.sub{font-size:13px}.check{font-size:13px}.progress li{font-size:12px}}
+@media(max-width:400px){.account{font-size:13px;gap:5px}.account .route{width:16px}.account svg:first-child{display:none}}
+@media(max-width:350px){.panel{padding:13px}.brand .badge{font-size:11px}.privacy{font-size:11px}h1{font-size:19px}.account{font-size:13px;gap:5px}.even span{font-size:13px}#cases .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.helper{flex-wrap:wrap}.check{font-size:13px}.actions button{font-size:14px}.tiles span svg{display:none}}
+@supports not (inset:0) {
+  .brand .badge,.brand .logo,.textbutton svg,.primary svg,.privacy svg,.account>*,.check input,.hint svg,.notice svg,.station svg,.tiles span svg{margin-right:6px}
+  .brand .badge{margin-left:8px}
+  .account .route{margin:0 4px 0 0}
+  .primary svg{margin-left:5px}
+  .actions .back{margin-right:9px}
+  .tiles input{top:0;left:0}
+  .tiles.even label+label{margin-left:5px}
+}
+@media(hover:hover){.primary:hover:not(:disabled){background:#104a9d}.secondary:hover,.tiles label:hover span{background:#f1f6fc}.textbutton:hover{text-decoration:underline}}
+#ticket{background:white;margin-top:12px;border:1px solid #d0dfeb;border-radius:16px;padding:0 16px}
+#ticket summary{display:flex;align-items:center;justify-content:space-between;gap:6px;color:#135492;cursor:pointer;list-style:none;min-height:56px;font-size:15px;font-weight:720}
+#ticket summary::-webkit-details-marker{display:none}
+#ticket summary:after{content:"";width:8px;height:8px;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg);margin:0 4px 4px 6px}
+#ticket[open] summary:after{transform:rotate(225deg);margin-top:8px}
+.ticketbox{border-top:1px solid var(--line);padding:12px 0 17px}
+#ticket .hint{margin-top:10px}
+#ticket .primary{min-height:46px;font-size:15px}
+#ticket .actions{margin-top:12px}
+#ticket .textbutton{font-size:13px}
+#ticket .row{flex-wrap:wrap;gap:2px}
+#ticket .code{display:block;margin:8px 0;font-weight:730;color:#00665a;font-variant-numeric:tabular-nums}
+#ticket .sub{font-size:13px}
+#ticketResult{white-space:pre-line}
+#ticket .tiles span{font-size:13px}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+<symbol id="i-tick" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 5v6h6"/><path d="M3.5 11A8.5 8.5 0 1 1 6 18.2"/></symbol>
+<symbol id="i-offline" viewBox="0 0 24 24"><rect x="4.5" y="10" height="11" width="15" rx="2.5"/><path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3M12 14.2v2.5"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3.5 7 7 5.2a2.6 2.6 0 0 0 3 0l7-5.2"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.3"/></symbol>
+<symbol id="i-warning" viewBox="0 0 24 24"><path d="M10.4 4.5 2.6 18a1.8 1.8 0 0 0 1.5 2.7h15.8a1.8 1.8 0 0 0 1.5-2.7L13.6 4.5a1.8 1.8 0 0 0-3.2 0ZM12 9v4m0 3v.4"/></symbol>
+<symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 4 16 4 16 0v-13M4 12c0 4 16 4 16 0"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5m-9 5v10"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M6 18 3 21V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3ZM7 9h10M7 13h6"/></symbol>
+</svg>
+<header>
+  <div class="wrap top">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" stroke="none" fill="#133c70"/><path d="m13.5 16 6-6a4 4 0 0 1 5.7 5.7l-3.7 3.7" stroke="#6ce1cc" stroke-width="3.4"/><path d="m20.5 18-6 6a4 4 0 0 1-5.7-5.7l3.7-3.7" stroke="white" stroke-width="3.4"/></svg>
+      DeskLink <span class="badge">모의 체험</span>
+    </div>
+    <button class="textbutton reset" id="reset"><svg aria-hidden="true"><use href="#i-refresh"/></svg>초기화</button>
+  </div>
+</header>
+<main class="wrap">
+  <div class="privacy"><svg aria-hidden="true"><use href="#i-offline"/></svg>오프라인 체험 · 실제 메일 발송 및 Copilot 연결 없음</div>
+  <ol class="progress" aria-label="체험 순서">
+    <li aria-current="step"><span class="dot"><b>1</b><svg aria-hidden="true"><use href="#i-tick"/></svg></span>메일 작성</li>
+    <li><span class="dot"><b>2</b><svg aria-hidden="true"><use href="#i-tick"/></svg></span>PC 검토</li>
+    <li><span class="dot"><b>3</b><svg aria-hidden="true"><use href="#i-tick"/></svg></span>모의 응답</li>
+    <li><span class="dot"><b>4</b><svg aria-hidden="true"><use href="#i-tick"/></svg></span>답장 초안</li>
+  </ol>
+  <noscript>이 파일은 자바스크립트를 지원하는 브라우저에서 열어 주세요. 인터넷 연결은 필요하지 않습니다.</noscript>
+  <section class="panel" id="write" tabindex="-1" aria-labelledby="writeTitle">
+    <div class="row">
+      <h1 id="writeTitle">나에게 메일 쓰기</h1>
+      <button class="textbutton" id="sample">예시 복원</button>
+    </div>
+    <div class="account">
+      <svg aria-hidden="true"><use href="#i-mail"/></svg>
+      <span>보낸 사람</span><span id="sender" class="who">내 계정</span>
+      <svg class="route" aria-hidden="true"><use href="#i-arrow"/></svg>
+      <span>받는 사람</span><span class="who">내 계정</span>
+    </div>
+    <label class="label" for="subject">제목</label>
+    <input class="input" id="subject" maxlength="255" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="[DeskLink] 진행 상황" aria-describedby="subjecthint">
+    <p id="subjecthint" class="helper">[DeskLink] 뒤에 한 칸 띄워 제목을 덧붙일 수 있습니다.</p>
+    <div class="block">
+      <label class="label" for="body">질문</label>
+      <textarea class="input" id="body" rows="3" maxlength="16384" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="예시 질문을 입력해 보세요." aria-describedby="bodyhint"></textarea>
+      <div class="helper"><span id="bodyhint">회사 자료나 개인정보는 입력하지 마세요.</span><span class="count" id="count"></span></div>
+    </div>
+    <fieldset class="block" id="cases">
+      <legend>수신 조건 선택</legend>
+      <div class="tiles">
+        <label><input autocomplete="off" type="radio" name="scenario" value="normal" checked><span>정상 수신</span></label>
+        <label><input autocomplete="off" type="radio" name="scenario" value="sender"><span>타인 발신</span></label>
+        <label><input autocomplete="off" type="radio" name="scenario" value="subject"><span>다른 제목</span></label>
+        <label><input autocomplete="off" type="radio" name="scenario" value="duplicate"><span>중복 수신</span></label>
+      </div>
+    </fieldset>
+    <div class="notice" role="alert" id="notice" hidden>
+      <svg aria-hidden="true"><use href="#i-warning"/></svg>
+      <div><strong>수신 단계에서 중단했습니다.</strong><span id="reason"></span></div>
+    </div>
+    <div class="actions"><button class="primary" id="receive">받은 메일 확인하기<svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+  </section>
+  <details id="ticket">
+    <summary><span>폰 상태 조회 1회 · 별도 체험</span></summary>
+    <div class="ticketbox">
+      <div class="row"><strong>PC에서 조회 예약</strong><span class="badge ok">30분 한정</span></div>
+      <p class="sub">PC에서 ‘DB 예외 처리’ 대화를 선택하고 1회 조회를 허용한 상황입니다. 아래는 체험용 제목입니다.</p>
+      <span class="code">[DeskLink 상태조회] 1A2B3C4D</span>
+      <p class="sub">휴대폰에서 내 계정으로 새 메일을 보냅니다. 제목이 일치하면 본문을 읽지 않고 상태 한 줄만 한 번 회신합니다.</p>
+      <div class="row block"><label class="label" for="ticketInput">휴대폰 메일 제목</label><button id="retryTicket" class="textbutton">예약 다시 체험</button></div>
+      <input class="input" id="ticketInput" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="100" autocapitalize="off">
+      <fieldset class="block">
+        <legend>받은 메일 예시</legend>
+        <div class="tiles even">
+          <label><input autocomplete="off" type="radio" name="check" value="match" checked><span>정상 수신</span></label>
+          <label><input autocomplete="off" type="radio" name="check" value="wrong"><span>번호 오류</span></label>
+          <label><input autocomplete="off" type="radio" name="check" value="late"><span>30분 경과</span></label>
+        </div>
+      </fieldset>
+      <div class="actions"><button class="primary" id="runTicket">상태 조회 체험</button></div>
+      <div id="ticketResult" class="hint" role="status" hidden></div>
+      <p class="helper">오프라인 예시로만 작동하며 실제 메일은 발송되지 않습니다.</p>
+    </div>
+  </details>
+  <section class="panel" id="review" tabindex="-1" aria-labelledby="reviewTitle" hidden>
+    <div class="row"><h1 id="reviewTitle">PC에서 질문 검토</h1><span class="badge ok"><svg aria-hidden="true" style="width:15px;height:15px"><use href="#i-tick"/></svg>수신 확인</span></div>
+    <p class="sub">내 계정과 보낸 편지함 사본이 일치합니다. 전달할 대화와 질문을 확인해 주세요.</p>
+    <div class="mail">
+      <dl><dt>보낸 사람</dt><dd>내 계정</dd><dt>제목</dt><dd id="inSubject"></dd></dl>
+      <div class="bodytext" id="inBody" tabindex="0"></div>
+    </div>
+    <fieldset class="block">
+      <legend>Copilot 대화 선택</legend>
+      <div class="tiles even">
+        <label><input autocomplete="off" type="radio" name="session" value="db" checked><span><svg aria-hidden="true"><use href="#i-db"/></svg>DB 예외 처리</span></label>
+        <label><input autocomplete="off" type="radio" name="session" value="build"><span><svg aria-hidden="true"><use href="#i-box"/></svg>빌드 점검</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="block">
+      <legend>체험할 응답 상태</legend>
+      <div class="tiles even">
+        <label><input autocomplete="off" type="radio" name="result" value="done" checked><span>완료</span></label>
+        <label><input autocomplete="off" type="radio" name="result" value="wait"><span>승인 대기</span></label>
+        <label><input autocomplete="off" type="radio" name="result" value="running"><span>실행 중</span></label>
+      </div>
+    </fieldset>
+    <p class="helper">선택한 대화와 상태에 맞춰 준비된 예시가 표시됩니다.</p>
+    <label class="check"><input id="consent" type="checkbox" autocomplete="off"><span>PC에서 질문과 전달할 대화를 확인했습니다.</span></label>
+    <div class="actions">
+      <button class="secondary back" id="edit">수정</button>
+      <button class="primary" id="approve" disabled>Copilot 전달 체험<svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+    </div>
+  </section>
+  <section class="panel" id="response" tabindex="-1" aria-labelledby="responseTitle" hidden>
+    <div class="row"><h1 id="responseTitle">모의 응답</h1><span class="badge" id="stateBadge"></span></div>
+    <p class="sub">선택한 상태를 보여 주는 고정 예시입니다. 실제 작업은 실행되지 않습니다.</p>
+    <div class="row block"><span class="station">내 질문</span><span class="badge" id="sessionName"></span></div>
+    <div class="bodytext question" id="question" tabindex="0"></div>
+    <div class="station"><svg aria-hidden="true"><use href="#i-chat"/></svg>Copilot 예시</div>
+    <div class="reply" id="example"></div>
+    <div id="statusBox" class="hint">
+      <svg aria-hidden="true"><use href="#i-info"/></svg><span id="resultHint"></span>
+    </div>
+    <label class="check" id="watchLabel" hidden>
+      <input type="checkbox" id="watch" autocomplete="off">
+      <span>상태가 바뀔 때 한 번만 알림 받기 체험</span>
+    </label>
+    <div class="hint ok" role="status" id="brief" hidden>
+      <svg aria-hidden="true"><use href="#i-mail"/></svg>
+      <div><strong>[DeskLink 상태] · 알림 예시 1건</strong><p>대기 중</p><small>내 계정에 보낼 상태만 표시했습니다. 실제 발송은 없습니다.</small></div>
+    </div>
+    <div class="actions">
+      <button class="secondary back" id="recheck">재검토</button>
+      <button id="preview" class="primary"><span id="previewLabel">답장 미리보기</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+    </div>
+  </section>
+  <section class="panel" id="draft" tabindex="-1" aria-labelledby="draftTitle" hidden>
+    <div class="row"><h1 id="draftTitle">답장 미리보기</h1><span class="badge">미발송</span></div>
+    <p class="sub">받는 사람은 내 계정으로 고정됩니다.</p>
+    <div class="mail">
+      <dl><dt>보낸 사람</dt><dd>내 계정</dd><dt>받는 사람</dt><dd>내 계정</dd><dt>제목</dt><dd id="outSubject"></dd></dl>
+      <div class="bodytext" id="outBody" tabindex="0"></div>
+    </div>
+    <div class="hint ok"><svg aria-hidden="true"><use href="#i-tick"/></svg><span>체험이 끝났습니다. 메일은 발송되지 않았으며 실제 초안도 저장되지 않습니다.</span></div>
+    <div class="actions">
+      <button class="secondary back" id="previous">이전</button>
+      <button class="primary" id="again"><svg aria-hidden="true"><use href="#i-refresh"/></svg>처음부터 다시 체험</button>
+    </div>
+  </section>
+  <footer>입력한 내용은 이 화면에서만 사용하며 초기화하면 사라집니다.</footer>
+</main>
+<script>
+'use strict';
+(() => {
+  const byId = id => document.getElementById(id);
+  const put = (id, value) => { byId(id).textContent = value; };
+  const selected = name => document.querySelector('input[name="' + name + '"]:checked').value;
+  const choose = (name, value) => { document.querySelector('input[name="' + name + '"][value="' + value + '"]').checked = true; };
+  const pages = ['write','review','response','draft'];
+  const steps = [...document.querySelectorAll('.progress li')];
+  const subject = byId('subject'), body = byId('body'), consent = byId('consent');
+  const invalidText = text => /[\u0000-\u001f\u007f-\u009f\u2028-\u202e\u2066-\u2069\ud800-\udfff]/u.test(text);
+  const prefix = '[DeskLink]';
+  const scenarioSubject = '일반 메일';
+  const defaultSubject = prefix + ' 진행 상황';
+  const states = {done:'완료', wait:'승인 대기', running:'실행 중'};
+  const sessions = {
+    db:{
+      name:'DB 예외 처리',
+      done:'DB 예외 처리 검토를 마쳤습니다.\n\n연결 실패와 쿼리 오류를 구분했습니다. 다음 단계는 연결이 끊긴 경우에 롤백이 정상적으로 처리되는지 확인하는 것입니다.',
+      wait:'DB 오류 처리 코드를 변경하려면 PC에서 권한을 승인해야 합니다. 파일은 변경되지 않았습니다.',
+      running:'DB 연결 실패와 쿼리 오류가 발생할 때의 처리 과정을 검토하고 있습니다. 아직 최종 결과는 없습니다.'
+    },
+    build:{
+      name:'빌드 점검',
+      done:'빌드 점검을 마쳤습니다.\n\n오류는 없고 경고가 2건 있습니다. 다음 단계는 사용하지 않는 변수와 형 변환 경고를 확인하는 것입니다.',
+      wait:'빌드를 시작하려면 PC에서 실행 권한을 승인해야 합니다. 아직 빌드를 시작하지 않았습니다.',
+      running:'빌드 점검이 진행 중입니다. 컴파일이 끝나면 테스트 결과를 확인할 수 있습니다.'
+    }
+  };
+  let savedSubject = defaultSubject, handoff = null, page = 0;
+  function show(index, focus=true) {
+    page = index;
+    byId('ticket').hidden = index !== 0;
+    pages.forEach((key, i) => {
+      byId(key).hidden = i !== index;
+      steps[i].classList.toggle('past',i < index);
+      if (i === index) steps[i].setAttribute('aria-current','step');
+      else steps[i].removeAttribute('aria-current');
+    });
+    document.querySelectorAll('.bodytext').forEach(el => { el.scrollTop = 0; });
+    if (focus) {
+      byId(pages[index]).focus({preventScroll:true});
+      window.scrollTo(0,0);
+    }
+  }
+  function clearNotice() {
+    byId('notice').hidden = true;
+    subject.removeAttribute('aria-invalid');
+    body.removeAttribute('aria-invalid');
+    put('reason','');
+  }
+  function reject(note, invalid) {
+    if (invalid) invalid.setAttribute('aria-invalid','true');
+    put('reason',note);
+    byId('notice').hidden = false;
+    byId('notice').scrollIntoView({block:'nearest'});
+  }
+  function count() { put('count',body.value.length.toLocaleString('ko-KR') + ' / 16,384자'); }
+  function revoke() {
+    byId('watch').checked = false;
+    byId('watchLabel').hidden = true;
+    byId('brief').hidden = true;
+    byId('approve').disabled = true;
+    consent.checked = false;
+    handoff = null;
+  }
+  const ticketTitle = '[DeskLink 상태조회] 1A2B3C4D';
+  const query = byId('ticketInput'), report = byId('ticketResult');
+  let ticketStart, consumed;
+  function resetTicket() {
+    ticketStart = performance.now();
+    consumed = false;
+    query.value = ticketTitle;
+    choose('check','match');
+    put('ticketResult','');
+    report.hidden = true;
+  }
+  byId('retryTicket').addEventListener('click',resetTicket);
+  byId('ticket').addEventListener('toggle',() => {
+    if (byId('ticket').open) byId('ticket').scrollIntoView({block:'nearest'});
+  });
+  byId('ticket').addEventListener('change',event => {
+    if (event.target.name !== 'check') return;
+    query.value = selected('check') === 'wrong' ? '[DeskLink 상태조회] 1A2B3C40' : ticketTitle;
+    report.hidden = true;
+  });
+  query.addEventListener('input',() => {report.hidden = true;});
+  byId('runTicket').addEventListener('click',() => {
+    let message, ok = false;
+    if (consumed) message = '이미 끝난 예약입니다. 같은 요청에는 다시 회신하지 않습니다.';
+    else if (selected('check') === 'late' || performance.now() - ticketStart >= 1800000) {
+      consumed = true;
+      message = '30분이 지나 예약이 종료됐습니다. 회신이 없습니다.';
+    } else if (query.value !== ticketTitle) {
+      message = '제목이 일치하지 않아 회신하지 않았습니다. 예약 시간 안에 정확한 제목으로 다시 시도하세요.';
+    } else {
+      consumed = ok = true;
+      message = '내 계정에 도착한 답장 예시\n[DeskLink 상태]\n진행 중\n\n1회 조회가 끝났습니다.';
+    }
+    report.classList.toggle('ok',ok);
+    put('ticketResult',message);
+    report.hidden = false;
+    report.scrollIntoView({block:'nearest'});
+  });
+  function reset(focus=true) {
+    resetTicket();
+    byId('ticket').open = false;
+    clearNotice(); revoke();
+    choose('scenario','normal'); choose('session','db'); choose('result','done');
+    put('sender','내 계정');
+    savedSubject = defaultSubject;
+    subject.value = defaultSubject;
+    body.value = '현재 작업이 어디까지 진행됐나요?\n남은 작업도 간단히 알려 주세요.';
+    ['inSubject','inBody','example','question','outSubject','outBody','stateBadge','sessionName','resultHint'].forEach(id => put(id,''));
+    count(); show(0,focus);
+  }
+  ['reset','sample','again'].forEach(id => byId(id).addEventListener('click',() => reset()));
+  subject.addEventListener('input', () => {
+    if (selected('scenario') === 'subject') choose('scenario','normal');
+    savedSubject = subject.value;
+    clearNotice();
+  });
+  body.addEventListener('input',() => {clearNotice();count();});
+  byId('cases').addEventListener('change',() => {
+    const kind = selected('scenario');
+    clearNotice();
+    put('sender',kind === 'sender' ? '다른 계정' : '내 계정');
+    subject.value = kind === 'subject' ? scenarioSubject : savedSubject;
+  });
+  byId('receive').addEventListener('click',() => {
+    if (page !== 0) return;
+    clearNotice();
+    const kind = selected('scenario');
+    if (kind === 'sender') return reject('다른 계정이 보낸 메일입니다. 본인이 본인에게 보낸 메일만 처리합니다.');
+    if (subject.value !== prefix && !subject.value.startsWith(prefix + ' ')) return reject('제목에 [DeskLink]만 쓰거나 한 칸 띄고 제목을 덧붙여 주세요.',subject);
+    if (subject.value.length > 255 || invalidText(subject.value)) return reject('제목은 제어 문자를 제외하고 255자 이내로 작성해 주세요.',subject);
+    if (invalidText(body.value.replace(/[\r\n\t]/g, ''))) return reject('질문에 보이지 않는 제어 문자가 있습니다. 일반 텍스트를 입력해 주세요.', body);
+    if (kind === 'duplicate') return reject('이미 처리한 메일입니다. 같은 메일을 두 번 전달하지 않습니다.');
+    if (!body.value.trim() || body.value.length > 16384) return reject('질문을 1자 이상, 16,384자 이내로 입력해 주세요.',body);
+    revoke();
+    put('inSubject',subject.value); put('inBody',body.value);
+    show(1);
+  });
+  byId('edit').addEventListener('click',() => {revoke();show(0);});
+  byId('review').querySelectorAll('input[type=radio]').forEach(el=>el.addEventListener('change',revoke));
+  consent.addEventListener('change',() => {byId('approve').disabled = !consent.checked;});
+  byId('approve').addEventListener('click',() => {
+    if (page !== 1 || !consent.checked) return;
+    const current = sessions[selected('session')], status = selected('result');
+    handoff = {name:current.name, status, answer:current[status], subject:byId('inSubject').textContent};
+    put('sessionName',handoff.name);
+    put('question',byId('inBody').textContent);
+    present(status);
+    show(2);
+  });
+  function present(status) {
+    put('stateBadge',states[status]);
+    byId('stateBadge').dataset.state = status;
+    put('example',handoff.answer);
+    byId('statusBox').classList.toggle('ok',status === 'done');
+    byId('watchLabel').hidden = status !== 'running';
+    put('resultHint',status === 'done' ? '내 계정으로 보낼 답장 초안을 확인해 보세요.' : status === 'wait' ? '승인은 PC에서 직접 해야 합니다. 여기서는 승인 후 작업이 끝난 상황을 예시로 볼 수 있습니다.' : '알림을 선택하면 작업이 끝났을 때 상태만 담은 메일 예시를 한 번 볼 수 있습니다.');
+    put('previewLabel',status === 'done' ? '답장 미리보기' : status === 'wait' ? '승인 후 완료 예시' : '완료 상태 체험');
+  }
+  byId('recheck').addEventListener('click',() => {revoke();show(1);});
+  byId('preview').addEventListener('click',() => {
+    if (page !== 2 || !handoff) return;
+    if (handoff.status !== 'done') {
+      const notify = handoff.status === 'running' && byId('watch').checked;
+      byId('watch').checked = false;
+      handoff.status = 'done';
+      handoff.answer = sessions[selected('session')].done;
+      present('done');
+      byId('brief').hidden = !notify;
+      if (notify) byId('brief').scrollIntoView({block:'nearest'});
+      return;
+    }
+    const title = handoff.subject.slice(prefix.length).trim();
+    put('outSubject','[DeskLink 답변]' + (title ? ' ' + title : ''));
+    put('outBody',handoff.name + ' · ' + states[handoff.status] + '\n\n' + handoff.answer + '\n\n이 내용은 모의 체험용 예시입니다.');
+    show(3);
+  });
+  byId('previous').addEventListener('click',() => {if (handoff) show(2);});
+  window.addEventListener('pageshow',ev => {if(ev.persisted) reset(false);});
+  reset(false);
+})();
+</script>
+</body>
+</html>
