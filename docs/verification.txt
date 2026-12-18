@@ -1,0 +1,11 @@
+﻿DeskLink 0.1.0   |   Windows x64
+빌드 환경    Linux / Zig 0.14.1 / C++17 / x86_64-windows-gnu
+배포 파일    전자 서명 없음. 관리자 권한 요청 없음.
+정적 검사    PE32+ Windows GUI, ASLR, DEP, asInvoker, 버전 리소스와 DLL 참조 확인
+모의 테스트  CMake + GCC + CTest, protocol / ticket / mail 3개 모두 통과
+브라우저     휴대폰 폭의 오프라인 모의 화면과 1회 조회 성공, 중복, 만료를 확인
+미검증       실물 Windows 실행 화면, 회사 Outlook 계정과 메일 송수신, VS Code 실세션 접속 및 실제 안드로이드 기기
+
+사용 중인 Windows에서 PowerShell로 아래 명령을 실행하면 프로그램의 SHA-256 값을 확인할 수 있습니다.
+Get-FileHash -Algorithm SHA256 .\DeskLink.exe
+폴더의 SHA256SUMS.txt 첫 줄과 비교하세요. 해시 일치는 배포자 서명을 대신하지 않습니다.
