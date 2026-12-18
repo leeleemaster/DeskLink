@@ -12,7 +12,25 @@ endif()
 
 add_library(ahp STATIC src/ahp.cpp)
 target_include_directories(ahp PUBLIC src)
-target_include_directories(ahp SYSTEM PUBLIC vendor)
+# Prefer an installed version or a local header tree for offline builds.
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/vendor/nlohmann/json.hpp")
+  target_include_directories(ahp SYSTEM PUBLIC vendor)
+else()
+  find_package(nlohmann_json 3.12.0 EXACT CONFIG QUIET)
+  if(NOT TARGET nlohmann_json::nlohmann_json)
+    include(FetchContent)
+    if(POLICY CMP0135)
+      cmake_policy(SET CMP0135 NEW)
+    endif()
+    FetchContent_Declare(nlohmann_json
+      URL https://github.com/nlohmann/json/releases/download/v3.12.0/json.tar.xz
+      URL_HASH SHA256=42f6e95cad6ec532fd372391373363b62a14af6d771056dbfc86160e6dfff7aa
+      TLS_VERIFY ON
+    )
+    FetchContent_MakeAvailable(nlohmann_json)
+  endif()
+  target_link_libraries(ahp PUBLIC nlohmann_json::nlohmann_json)
+endif()
 if(WIN32)
   enable_language(RC)
   add_executable(DeskLink WIN32 src/main.cpp src/local.cpp src/outlook.cpp src/DeskLink.rc)

@@ -56,7 +56,7 @@
 
 ## 직접 빌드하기
 
-Visual Studio 2022 C++ 데스크톱 개발 도구, Windows SDK와 CMake 3.20 이상을 사용할 수 있는 환경에서 압축을 푼 폴더의 터미널로 실행합니다. nlohmann/json 3.12.0 헤더와 라이선스는 vendor 폴더에 포함했습니다.
+Visual Studio 2022 C++ 데스크톱 개발 도구, Windows SDK와 CMake 3.20 이상을 사용할 수 있는 환경에서 압축을 푼 폴더의 터미널로 실행합니다. CMake는 설치된 nlohmann/json 3.12.0을 먼저 찾고, 없으면 첫 빌드 구성 시 [공식 배포 파일](https://github.com/nlohmann/json/releases/tag/v3.12.0)을 받아 SHA-256을 검증합니다. 오프라인 빌드 시에는 nlohmann/json 3.12.0의 include/nlohmann 폴더 전체를 vendor/nlohmann에 놓아도 됩니다. 실행 파일은 이 다운로드가 필요 없습니다.
 
 ```powershell
 cmake -S . -B build -G "Visual Studio 17 2022" -A x64
